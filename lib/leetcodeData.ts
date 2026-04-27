@@ -711,7 +711,7 @@ func averageValue(nums []int) int {
     id: 19,
     title: "Fizz Buzz",
     difficulty: "Easy",
-    category: "Math",
+    category: "Math / Simulation",
     description:
         "Given an integer n, return a string array answer (1-indexed) where answer[i] == 'FizzBuzz' if i is divisible by 3 and 5, 'Fizz' if i is divisible by 3, 'Buzz' if i is divisible by 5, and i as a string if none of the above conditions are true.",
     approach: [
@@ -757,7 +757,7 @@ func fizzBuzz(n int) []string {
     id: 20,
     title: "Count Operations to Obtain Zero",
     difficulty: "Easy",
-    category: "Math",
+    category: "Math / Simulation",
     description:
         "You are given two non-negative integers num1 and num2. In one operation, if num1 >= num2, subtract num2 from num1; otherwise, subtract num1 from num2. Return the number of operations required to make either num1 = 0 or num2 = 0.",
     approach: [
@@ -886,5 +886,52 @@ func findClosest(x int, y int, z int) int {
 
 }
     `.trim(),
+},
+{
+    id: 23,
+    title: "Compute Alternating Sum",
+    difficulty: "Easy",
+    category: "Math / Simulation",
+    description:
+        "Given an integer array nums, calculate the alternating sum by adding elements at even indices and subtracting elements at odd indices (e.g., nums[0] - nums[1] + nums[2] - ...).",
+    approach: [
+        "Initialize an accumulator variable to store the cumulative alternating sum",
+        "Traverse the array from the first to the last element using a single loop",
+        "Determine index parity using the modulo operator (i % 2)",
+        "Add the element to the result if the index is even, and subtract if the index is odd",
+        "Return the final sum after completing the single-pass traversal"
+    ],
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(1)",
+    uniqueInsight:
+        "The problem transforms a positional property (index) into a deterministic arithmetic rule. By utilizing index parity, the algorithm maintains a predictable alternating pattern in a single pass.",
+    lesson:
+        "While explicit handling of single-element arrays (len == 1) adds clarity, the iterative loop naturally covers this case, demonstrating the robustness of invariant-driven logic.",
+    conclusion:
+        "This solution achieves optimal linear time complexity and constant space usage. It exemplifies how predictable patterns in data structures can be systematically exploited to construct efficient aggregation mechanisms.",
+    language: "Go",
+    code: `
+func alternatingSum(nums []int) int {
+    
+    if len(nums) == 1 {
+        return nums[0]
+    }
+
+    var result int
+
+    for i := 0; i < len(nums); i++ {
+
+        if i % 2 == 0 {
+            result += nums[i]
+        } else if i % 2 != 0 {
+            result -= nums[i]
+        }
+
+    }
+
+    return result
+
 }
+    `.trim(),
+},
 ];

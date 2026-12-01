@@ -934,4 +934,100 @@ func alternatingSum(nums []int) int {
 }
     `.trim(),
 },
+{
+    id: 24,
+    title: "The Two Sneaky Numbers of Digitville",
+    difficulty: "Easy",
+    category: "Hash Map",
+    description:
+        "Given an array nums containing the integers from 0 to n - 1 where exactly two numbers appear an additional time, return an array of size two containing those two sneaky numbers in any order.",
+    approach: [
+        "Create a hash map that maps each number to the number of times it appears",
+        "Traverse the array once and increment the counter for every element encountered",
+        "Iterate over the map keys and collect every number whose frequency is at least two",
+        "Return the collected numbers, since the problem guarantees exactly two duplicates exist"
+    ],
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(n)",
+    uniqueInsight:
+        "Frequency counting cleanly separates the counting phase from the identification phase. Because the map makes no assumption about the value range, the same logic generalizes to arbitrary inputs rather than relying on the 0 to n - 1 guarantee that index-marking or sum-based tricks require.",
+    lesson:
+        "Every number from 0 to n - 1 should occur exactly once, so any key with a count of two or more is by definition an anomaly. Expressing the invariant explicitly as a counter makes correctness easy to verify by inspection.",
+    conclusion:
+        "This solution achieves linear time and linear space, which is asymptotically optimal for a problem that must examine every element at least once. Constant-space alternatives exist by exploiting the bounded value range, but the hash map variant trades that marginal gain for robustness and clarity, properties that usually matter more in maintainable systems.",
+    language: "Go",
+    code: `
+func getSneakyNumbers(nums []int) []int {
+
+    data := make(map[int]int)
+
+    for _, num := range nums {
+        data[num]++
+    }
+
+    var result []int
+
+    for key, value := range data {
+        if value >= 2 {
+            result = append(result, key)
+        }
+    }
+
+    return result
+}
+    `.trim(),
+},
+{
+    id: 25,
+    title: "Most Frequent Even Element",
+    difficulty: "Easy",
+    category: "Hash Map",
+    description:
+        "Given an integer array nums, return the most frequent even element. If there is a tie, return the smallest one. If no even element exists, return -1.",
+    approach: [
+        "Build a hash map that stores each even number as a key and its occurrence count as the value",
+        "Traverse nums once, incrementing the counter only when the element satisfies num % 2 == 0",
+        "If the map is empty, no even element exists, so return -1 immediately",
+        "Track bestNum and maxFreq while iterating the map entries",
+        "Replace the current best when a higher frequency appears, or when the frequency ties and the key is smaller",
+        "Return bestNum as the most frequent even element"
+    ],
+    timeComplexity: "O(n)",
+    spaceComplexity: "O(n)",
+    uniqueInsight:
+        "The filter is applied during counting rather than after it, so odd elements never enter the map. This keeps the selection phase operating on a domain where every candidate is already valid, and reduces the tie-breaking rule to a single comparison over keys.",
+    lesson:
+        "A ranking problem with a secondary criterion can still be resolved in one pass as long as the comparison is expressed as a compound predicate. Here frequency dominates and the key value acts only as a deterministic tie-breaker, which removes any need for sorting.",
+    conclusion:
+        "Running at 11ms and beating 82.86% of submissions, the solution reaches optimal O(n) time and O(n) space. Separating aggregation from selection keeps both phases simple to reason about, while the empty-map check handles the no-even-element edge case explicitly instead of relying on a sentinel value surviving the loop.",
+    language: "Go",
+    code: `
+func mostFrequentEven(nums []int) int {
+
+    data := make(map[int]int)
+
+    for _, num := range nums {
+        if num % 2 == 0 {
+            data[num]++
+        }
+    }
+
+    if len(data) == 0 {
+        return -1
+    }
+
+    bestNum := 0
+    maxFreq := 0
+
+    for num, freq := range data {
+        if freq > maxFreq || (freq == maxFreq && num < bestNum) {
+            maxFreq = freq
+            bestNum = num
+        }
+    }
+
+    return bestNum
+}
+    `.trim(),
+},
 ];

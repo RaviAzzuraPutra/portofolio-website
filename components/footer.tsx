@@ -1,21 +1,37 @@
+"use client"
+
+import { formatDuration, totalExperienceMonths } from "@/lib/experienceData"
+import { leetcodeProblems } from "@/lib/leetcodeData"
+import { projectsData } from "@/lib/projectsData"
+import { useNow } from "@/hooks/use-now"
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const now = useNow()
+  const currentYear = now.getFullYear()
+
+  const stats = [
+    { label: "Experience", value: formatDuration(totalExperienceMonths(now)) },
+    { label: "Projects", value: String(projectsData.length) },
+    { label: "LeetCode solved", value: String(leetcodeProblems.length) },
+  ]
 
   return (
-    <footer className="bg-[#0a0a0a] border-t border-[#d4af37]/20 mt-16 sm:mt-20">
+    <footer className="bg-[#0a0a0a] border-t border-[#d4af37]/20 mt-10 sm:mt-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-[#d4af37] rounded-lg flex items-center justify-center flex-shrink-0 motion-safe:animate-pulse [animation-duration:2.5s]">
+              <div className="w-10 h-10 bg-[#d4af37] rounded-lg flex items-center justify-center shrink-0">
                 <span className="text-black font-bold text-sm">
-                  <img src="/assets/coding.png" alt="logo" width={40} height={40} className="w-full h-full object-contain motion-safe:animate-bounce animation-duration-[2s]" />
+                  <img src="/assets/coding.png" alt="logo" width={40} height={40} className="w-full h-full object-contain" />
                 </span>
               </div>
               <span className="text-white font-bold text-sm sm:text-base">Ravi Azzura Putra</span>
             </div>
-            <p className="text-gray-400 text-xs sm:text-sm">Backend | Express.js | Node.js | Laravel | Golang</p>
+            <p className="text-gray-400 text-xs sm:text-sm">
+              Backend Engineer · Go · Clean Architecture · Secure APIs
+            </p>
           </div>
 
           {/* Navigation */}
@@ -86,9 +102,12 @@ export default function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-3 sm:mb-4 text-xs sm:text-base">Stats</h4>
             <ul className="space-y-2 text-gray-400 text-xs sm:text-sm">
-              <li>
-                Experience: <span className="text-[#d4af37] font-semibold">3 Months</span>
-              </li>
+              {stats.map((stat) => (
+                <li key={stat.label}>
+                  {stat.label}:{" "}
+                  <span className="font-semibold tabular-nums text-[#d4af37]">{stat.value}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

@@ -1,12 +1,12 @@
 export default function Skills() {
   const hardSkills = [
     { category: "Languages", skills: ["JavaScript", "Go", "PHP"] },
-    { category: "Backend Frameworks", skills: ["Node.js/Express", "Gin", "Fiber", "Laravel", "Next.js"] },
-    { category: "Databases", skills: ["PostgreSQL", "MongoDB", "MySQL", "Firebase"] },
-    { category: "Cloud & DevOps", skills: ["Docker", "CI/CD (GitHub Actions)"] },
+    { category: "Backend Frameworks", skills: ["Node.js/Express", "Gin", "Laravel"] },
+    { category: "Databases", skills: ["PostgreSQL", "MongoDB", "MySQL", "Redis"] },
+    { category: "Cloud & DevOps", skills: ["Docker"] },
     { category: "Messaging & Streaming", skills: ["Kafka"] },
-    { category: "Concepts", skills: ["RESTful API", "Containerization", "Authentication", "JWT", "Monolithic Architecture", "MVC", "Microservices", "Database Cluster Master Slave Architecture"] },
-    { category: "Tools & Platforms", skills: ["Git", "Postman", "Visual Studio Code", "GitHub", "Swagger"] },
+    { category: "Concepts", skills: ["RESTful API", "Containerization", "Authentication & Authorization", "Monolithic Architecture", "MVC", "Microservices", "RBAC", "Identity & Access Management", "API Gateway"] },
+    { category: "Tools & Platforms", skills: ["Git", "Postman", "Visual Studio Code", "GitHub", "Swagger", "Keycloak", "Logrus", "Apache APISIX", "Docker"] },
   ]
 
   const softSkills = [
@@ -19,21 +19,23 @@ export default function Skills() {
   ]
 
   return (
-    <section id="skills" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="skills" className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2">
         <span className="text-[#d4af37]">Skills</span>
       </h2>
-      <div className="w-16 h-1 bg-[#d4af37] mb-8 sm:mb-12"></div>
+      <div className="w-16 h-1 bg-[#d4af37] mb-8"></div>
 
-      <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+      <div className="space-y-10 sm:space-y-12">
         {/* Hard Skills */}
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8">Hard Skills</h3>
-          <div className="grid gap-4 sm:gap-5">
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-5 sm:mb-6">Hard Skills</h3>
+          {/* Multi-column flow so short cards (Docker, Kafka) pack beside tall
+              ones instead of each taking a full row. */}
+          <div className="columns-1 gap-4 sm:columns-2 sm:gap-5 lg:columns-3">
             {hardSkills.map((item) => (
               <div
                 key={item.category}
-                className="rounded-xl border border-[#d4af37]/25 bg-[#151515] p-4 sm:p-5 hover:border-[#d4af37]/45 hover:bg-[#1a1a1a] transition-all duration-300"
+                className="mb-4 break-inside-avoid sm:mb-5 rounded-xl border border-[#d4af37]/25 bg-[#151515] p-4 sm:p-5 hover:border-[#d4af37]/45 hover:bg-[#1a1a1a] transition-all duration-300"
               >
                 <h4 className="text-[#d4af37] font-semibold mb-3 text-sm sm:text-base tracking-wide">{item.category}</h4>
                 <div className="flex flex-wrap gap-2.5">
@@ -53,8 +55,8 @@ export default function Skills() {
 
         {/* Soft Skills */}
         <div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8">Soft Skills</h3>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <h3 className="text-xl sm:text-2xl font-bold text-white mb-5 sm:mb-6">Soft Skills</h3>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
             {softSkills.map((skill) => (
               <div
                 key={skill}

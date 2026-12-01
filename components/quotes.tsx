@@ -27,26 +27,32 @@ export default function Quotes() {
   ]
 
   return (
-    <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-      <h2 className="text-3xl sm:text-4xl font-bold text-white mb-2 text-center">
-        ’Developer <span className="text-[#d4af37]">Quotes’</span>
-      </h2>
-      <div className="w-16 h-1 bg-[#d4af37] mx-auto mb-8 sm:mb-12 motion-safe:animate-pulse"></div>
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <div className="mb-8 text-center">
+        <h2 className="mb-2 text-3xl font-bold text-white sm:text-4xl">
+          Developer <span className="text-[#d4af37]">Quotes</span>
+        </h2>
+        <div className="mx-auto h-1 w-16 bg-[#d4af37]" />
+      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 sm:gap-6">
         {quotes.map((quote, idx) => (
-          <div
+          <figure
             key={idx}
-            className="p-4 sm:p-6 bg-[#1a1a1a] border border-[#d4af37]/30 rounded-lg hover:border-[#d4af37] hover:bg-[#d4af37]/5 transition-all duration-300 flex flex-col justify-between"
+            className="flex flex-col justify-between rounded-xl border border-[#d4af37]/20 bg-[#151515] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d4af37]/55 hover:bg-[#1a1a1a] sm:p-6"
           >
             <div>
-              <p className="text-[#d4af37] text-2xl sm:text-3xl mb-3 sm:mb-4 motion-safe:animate-bounce [animation-duration:2s]">❝</p>
-              <p className="text-white text-sm sm:text-base leading-relaxed mb-4 italic">{quote.text}</p>
+              <p aria-hidden className="mb-3 text-2xl leading-none text-[#d4af37]/60 sm:text-3xl">
+                ❝
+              </p>
+              <blockquote className="mb-4 text-sm italic leading-relaxed text-gray-200 sm:text-base sm:leading-[1.75]">
+                {quote.text}
+              </blockquote>
             </div>
-            <div className="border-t border-[#d4af37]/20 pt-4">
-              <p className="text-[#d4af37] font-semibold text-xs sm:text-sm">{quote.author}</p>
-            </div>
-          </div>
+            <figcaption className="border-t border-[#d4af37]/15 pt-4 text-xs font-semibold text-[#d4af37] sm:text-sm">
+              {quote.author}
+            </figcaption>
+          </figure>
         ))}
       </div>
     </section>

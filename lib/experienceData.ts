@@ -55,8 +55,6 @@ export const experienceRoles: Role[] = [
     highlights: [
       "Developed and maintained the Masj.id CMS using Laravel and MySQL within an MVC architecture, ensuring a scalable and structured codebase for religious management services.",
       "Coordinated with the development team using GitLab for efficient version management and project collaboration.",
-      "Improving the time efficiency of mosque administrators in managing and disseminating information by 88% through the digitization of activity agendas and public services.",
-      "Strengthening the company's digital transformation solutions portfolio in the house of worship management sector by validating product readiness for market expansion, through the development of the Masj.id Content Management System application that automates information management and integrated digital services.",
       "Through this internship, I developed a comprehensive understanding of full-stack web application development as an integrated engineering process rather than isolated technical tasks. The experience strengthened my ability to translate system requirements into structured application logic, balance backend functionality with user interface considerations, and apply version control as a collaborative governance mechanism within a development team. This internship reinforced the importance of maintainability, code structure, and teamwork as foundational principles in sustainable software development.",
     ],
     tech: ["Laravel", "PHP", "MySQL", "MVC Architecture", "GitLab"],

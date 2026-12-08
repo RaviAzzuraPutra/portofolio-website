@@ -176,4 +176,37 @@ export const projectsData = [
             "Successfully automated stock tracking and AI-driven decision support, enabling real-time insights (SmartLog) and reducing the risk of stockouts through safety stock monitoring.",
         repository: "https://github.com/RaviAzzuraPutra/lastproject-sanbercode-batch73",
     },
+    {
+        id: 9,
+        title: "Library Management System — Microservices Architecture",
+        category: "Backend REST API",
+        projectType: "Independent Learning Project",
+        associated: "-",
+        date: "Aug 2026 - Oct 2026",
+        problem:
+            "A library domain exposes problems a monolith hides: a single copy of a book must never be borrowed twice at the same time, an event delivered twice must not be processed twice, and a waiting list that only reports \"you are number 7\" tells a user nothing about how long the wait actually is.",
+        solution:
+            "Decomposed the domain into six autonomous Go services (auth, user, book, borrowing, notification, activity logbook), each owning its own schema. Synchronous eligibility and stock checks run over gRPC while domain events flow through Kafka with idempotent, event_id-keyed consumers and exponential backoff. Stock consistency is guarded in two layers — a Redis SETNX lock with owner token as the contention optimizer, and a MySQL unique constraint as the final authority — so Redis failure degrades performance, not correctness. Identity is delegated to Keycloak with local JWKS verification, and Apache APISIX is the single ingress handling tiered rate limiting, CORS, and a system-wide capacity guard. Waiting-list wait times are estimated with an M/M/c queueing model and the Erlang C formula.",
+        role: "Backend Engineer & System Architect",
+        tech: [
+            "Golang",
+            "Gin",
+            "GORM",
+            "gRPC",
+            "Protocol Buffers",
+            "Apache Kafka",
+            "Keycloak",
+            "Apache APISIX",
+            "MySQL",
+            "PostgreSQL",
+            "TimescaleDB",
+            "Redis",
+            "Elasticsearch",
+            "Docker",
+            "Erlang C (M/M/c)",
+        ],
+        results:
+            "Delivered a running six-service system where every architectural decision is defensible, with overselling prevented under concurrency and an append-only audit trail reachable only through Kafka — no HTTP surface can forge or amend a record. Known gaps are documented openly: no automated tests or CI, the Erlang C inputs are still hardcoded rather than derived from borrowing history, and observability stops at the gateway.",
+        repository: "https://github.com/RaviAzzuraPutra/library-microservices-app",
+    },
 ];
